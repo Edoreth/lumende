@@ -89,7 +89,8 @@ export const packages: Package[] = [
     includes: [
       { es: "3 vestuarios", en: "3 outfits" },
       { es: "Día completo", en: "Full day" },
-      { es: "Más de 40 fotografías editadas", en: "40+ edited photographs" },
+      { es: "50 fotografías editadas", en: "50 edited photographs" },
+      { es: "Video behind the scenes", en: "Behind-the-scenes video" },
       { es: "Dirección de concepto", en: "Concept direction" },
     ],
     when: { es: "Sábado y domingo, ambos bloques", en: "Saturday & Sunday, both blocks" },
