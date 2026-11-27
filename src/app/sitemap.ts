@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { landings as landingData } from "@/data/landings";
 import { group } from "@/lib/media";
 
 const abs = (path: string) => `${site.url}${path}`;
@@ -10,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: abs(""), lastModified: now, images: imagesOf("hero") },
+    { url: abs(""), lastModified: now, priority: 1, images: imagesOf("hero") },
     { url: abs("/work"), lastModified: now },
     {
       url: abs("/experiments"),
@@ -20,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: abs("/commissions"),
       lastModified: now,
+      priority: 0.9,
       images: imagesOf("commissions"),
     },
     { url: abs("/about"), lastModified: now },
@@ -27,12 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Local-SEO landing pages
-  const landings = [
-    "/fotografo-editorial-queretaro",
-    "/light-painting-queretaro",
-    "/retratos-creativos-queretaro",
-    "/fotografia-para-artistas-y-musicos",
-  ].map((r) => ({ url: abs(r), lastModified: now }));
+  const landings: MetadataRoute.Sitemap = landingData.map((l) => ({
+    url: abs(`/${l.slug}`),
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.9,
+    images: imagesOf(l.heroGroup).slice(0, 1),
+  }));
 
   const work: MetadataRoute.Sitemap = projects.map((p) => ({
     url: abs(`/work/${p.slug}`),

@@ -6,6 +6,7 @@ import ProjectStream from "@/components/ProjectStream";
 import { projects, projectMap, nextProject } from "@/data/projects";
 import { group } from "@/lib/media";
 import { T } from "@/i18n/T";
+import { site } from "@/data/site";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -20,7 +21,7 @@ export async function generateMetadata({
   const hero = group(p.group)[0];
   return {
     title: p.title,
-    description: `${p.concept.es} ${p.category.es}, ${p.year}.`,
+    description: `${p.title}: ${p.concept.es} ${p.category.es} en Querétaro por LUMENDE, ${p.year}.`,
     alternates: { canonical: `/work/${slug}` },
     openGraph: {
       title: `${p.title} — LUMENDE`,
@@ -42,8 +43,22 @@ export default async function ProjectPage({
   const next = nextProject(slug);
   const nextPreview = group(next.group)[0];
 
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Trabajo", item: `${site.url}/work` },
+      { "@type": "ListItem", position: 3, name: p.title, item: `${site.url}/work/${p.slug}` },
+    ],
+  };
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
+      />
       {/* Opening — editorial cover */}
       <header className="px-[var(--pad)] pb-[clamp(2rem,6vh,5rem)] pt-[clamp(7rem,20vh,13rem)]">
         <p className="label mb-8">

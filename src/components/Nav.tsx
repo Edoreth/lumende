@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/data/site";
+import { nav, site, waLink } from "@/data/site";
 import { T } from "@/i18n/T";
 import LangToggle from "./LangToggle";
 
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
+  // Close the overlay when the route changes (derived during render, no effect).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -42,7 +44,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop menu */}
-        <nav className="pointer-events-auto hidden items-center gap-8 md:flex">
+        <nav className="pointer-events-auto hidden items-center gap-8 lg:flex">
           {nav.map((item) => {
             const active =
               item.href === "/"
@@ -73,7 +75,7 @@ export default function Nav() {
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
-          className="label pointer-events-auto z-[70] !text-white md:hidden"
+          className="label pointer-events-auto z-[70] !text-white lg:hidden"
           aria-expanded={open}
           aria-label="Menu"
         >
@@ -83,7 +85,7 @@ export default function Nav() {
 
       {/* Mobile menu overlay — CSS driven */}
       <div
-        className={`fixed inset-0 z-50 flex flex-col justify-center bg-ground px-[var(--pad)] transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:hidden ${
+        className={`fixed inset-0 z-50 flex flex-col justify-center bg-ground px-[var(--pad)] transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         aria-hidden={!open}
@@ -120,7 +122,25 @@ export default function Nav() {
         <div className="mt-16 flex flex-col gap-3">
           <LangToggle className="!text-ink [&_button]:!text-ink" />
           <span className="label">{site.location}</span>
-          <a href={site.instagram.url} className="label hover:text-ink">
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label hover:text-ink"
+            tabIndex={open ? 0 : -1}
+          >
+            WhatsApp · {site.phone.display}
+          </a>
+          <Link href="/commissions#tarifas" className="label hover:text-ink" tabIndex={open ? 0 : -1}>
+            <T es="Tarifas" en="Rates" />
+          </Link>
+          <a
+            href={site.instagram.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label hover:text-ink"
+            tabIndex={open ? 0 : -1}
+          >
             Instagram
           </a>
         </div>

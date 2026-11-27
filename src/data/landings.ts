@@ -16,6 +16,46 @@ const QRO = "Querétaro, México";
 
 export const landings: Landing[] = [
   {
+    slug: "sesion-de-fotos-queretaro",
+    metaTitle: "Sesión de fotos en Querétaro desde $4,000",
+    metaDescription:
+      "Sesión de fotos profesional en Querétaro, Juriquilla y Corregidora desde $4,000 MXN: retrato creativo, editorial y light painting. Agenda por WhatsApp con LUMENDE.",
+    kicker: { es: "Sesiones · Querétaro", en: "Sessions · Querétaro" },
+    title: {
+      es: "Sesión de fotos en Querétaro",
+      en: "Photo sessions in Querétaro",
+    },
+    lead: {
+      es: "Sesiones fotográficas con dirección, luz de estudio y edición incluida. Para retrato personal, artistas, moda o un proyecto propio: en Santiago de Querétaro, Juriquilla, Corregidora y El Marqués.",
+      en: "Photo sessions with direction, studio lighting and editing included. For personal portraits, artists, fashion or your own project: in Santiago de Querétaro, Juriquilla, Corregidora and El Marqués.",
+    },
+    heroGroup: "reverie-dream",
+    gallery: ["witch", "blue", "fantasma"],
+    blocks: [
+      {
+        h: { es: "Cómo es la sesión", en: "How it works" },
+        p: {
+          es: "Antes de la sesión platicamos la idea, el vestuario y las referencias. El día de la sesión te dirijo en pose y gesto: no necesitas experiencia frente a la cámara.",
+          en: "Before the shoot we talk through the idea, wardrobe and references. On the day I direct pose and gesture — no experience in front of the camera needed.",
+        },
+      },
+      {
+        h: { es: "Qué recibes", en: "What you get" },
+        p: {
+          es: "Galería privada con fotografías editadas a color en alta resolución, listas para imprimir o publicar. Desde 20 fotografías en el paquete Esencial.",
+          en: "A private gallery of color-graded, high-resolution photographs ready to print or post. From 20 photographs in the Essential package.",
+        },
+      },
+      {
+        h: { es: "Horarios", en: "Schedule" },
+        p: {
+          es: "Entre semana por la tarde y fines de semana en dos bloques. Escríbeme por WhatsApp para ver fechas disponibles.",
+          en: "Weekday evenings and weekends in two blocks. Message me on WhatsApp to see available dates.",
+        },
+      },
+    ],
+  },
+  {
     slug: "fotografo-editorial-queretaro",
     metaTitle: "Fotógrafo editorial en Querétaro",
     metaDescription:

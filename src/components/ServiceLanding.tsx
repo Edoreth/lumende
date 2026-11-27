@@ -3,6 +3,7 @@ import Media from "@/components/Media";
 import { group } from "@/lib/media";
 import type { Landing } from "@/data/landings";
 import { T } from "@/i18n/T";
+import Packages from "@/components/Packages";
 
 export default function ServiceLanding({ data }: { data: Landing }) {
   const hero = group(data.heroGroup)[0];
@@ -80,8 +81,12 @@ export default function ServiceLanding({ data }: { data: Landing }) {
         </div>
       )}
 
+      <div className="mt-[clamp(4rem,12vh,9rem)]">
+        <Packages />
+      </div>
+
       {/* CTA */}
-      <section className="mt-[clamp(4rem,12vh,9rem)] border-t border-line px-[var(--pad)] py-[clamp(3.5rem,10vh,7rem)]">
+      <section className="border-t border-line px-[var(--pad)] py-[clamp(3.5rem,10vh,7rem)]">
         <p className="display max-w-[18ch] text-ink text-[clamp(2rem,5vw,3.75rem)]">
           <T
             es="¿Tienes un proyecto en mente?"

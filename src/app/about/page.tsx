@@ -85,7 +85,7 @@ export default function AboutPage() {
             <a
               href={site.instagram.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="label border-b border-line pb-1 transition-colors hover:!text-ink hover:border-ink"
             >
               Instagram →

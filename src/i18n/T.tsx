@@ -9,7 +9,7 @@ export function T({ es, en }: { es: ReactNode; en: ReactNode }) {
   return (
     <>
       <span data-l="es">{es}</span>
-      <span data-l="en">{en}</span>
+      <span data-l="en" lang="en">{en}</span>
     </>
   );
 }

@@ -4,11 +4,13 @@ import Media from "@/components/Media";
 import { group } from "@/lib/media";
 import { services } from "@/data/site";
 import { T } from "@/i18n/T";
+import Packages from "@/components/Packages";
+import Faq from "@/components/Faq";
 
 export const metadata: Metadata = {
   title: "Fotografía editorial y retratos creativos en Querétaro",
   description:
-    "Encargos de fotografía en Querétaro: editorial, retrato creativo, moda, artistas, músicos y campañas. Cotiza una sesión con LUMENDE.",
+    "Sesiones de fotos en Querétaro desde $4,000 MXN: editorial, retrato creativo, moda, artistas, músicos y light painting. Tarifas y reservas con LUMENDE.",
   alternates: { canonical: "/commissions" },
 };
 
@@ -64,8 +66,12 @@ export default function CommissionsPage() {
         ))}
       </div>
 
+      <div className="mt-[clamp(4rem,12vh,9rem)]">
+        <Packages />
+      </div>
+
       {/* Services, discreetly */}
-      <div className="mt-[clamp(4rem,12vh,9rem)] border-t border-line px-[var(--pad)] pt-[clamp(2.5rem,7vh,5rem)]">
+      <div className="border-t border-line px-[var(--pad)] pt-[clamp(2.5rem,7vh,5rem)] pb-[clamp(2.5rem,7vh,5rem)]">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <p className="label max-w-[16ch]">
             <T es="Lo que hace el estudio" en="What the studio makes" />
@@ -88,6 +94,8 @@ export default function CommissionsPage() {
           <T es="Iniciar un proyecto →" en="Start a project →" />
         </Link>
       </div>
+
+      <Faq />
     </section>
   );
 }

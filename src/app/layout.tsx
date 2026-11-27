@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
-import { site, services } from "@/data/site";
+import { site, services, packages, areasServed } from "@/data/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import RevealProvider from "@/components/RevealProvider";
 import Loader from "@/components/Loader";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import BookCta from "@/components/BookCta";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -39,15 +40,42 @@ const jsonLd = {
   email: site.email,
   telephone: site.phone.e164,
   hasMap: site.googleProfile,
-  priceRange: "$$",
-  areaServed: { "@type": "City", name: "Querétaro" },
+  priceRange: "$4,000 – $8,000 MXN",
+  currenciesAccepted: "MXN",
+  areaServed: areasServed.map((name) => ({ "@type": "City", name })),
+  geo: { "@type": "GeoCoordinates", latitude: 20.5888, longitude: -100.3899 },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: site.phone.e164,
+    email: site.email,
+    contactType: "customer service",
+    areaServed: "MX",
+    availableLanguage: ["es", "en"],
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Sesiones de fotografía en Querétaro",
+    itemListElement: packages.map((p) => ({
+      "@type": "Offer",
+      name: `Sesión ${p.name}`,
+      description: p.includes.map((i) => i.es).join(", "),
+      url: `${site.url}/commissions#tarifas`,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        price: p.price,
+        minPrice: p.price,
+        priceCurrency: "MXN",
+      },
+      itemOffered: { "@type": "Service", name: `Fotografía — paquete ${p.name}`, areaServed: "Querétaro" },
+    })),
+  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Querétaro",
     addressRegion: "Querétaro",
     addressCountry: "MX",
   },
-  sameAs: [site.instagram.url, site.googleProfile],
+  sameAs: [site.instagram.url, site.googleProfile, `https://wa.me/${site.whatsapp}`],
   knowsAbout: services.map((s) => s.es),
 };
 
@@ -61,6 +89,12 @@ export const metadata: Metadata = {
   keywords: [
     "Lumende Studio",
     "Fotógrafo editorial Querétaro",
+    "Fotógrafo en Querétaro",
+    "Sesión de fotos Querétaro",
+    "Fotógrafo profesional Querétaro",
+    "Fotógrafo Juriquilla",
+    "Fotógrafo Corregidora",
+    "Sesión de fotos creativa Querétaro",
     "Fotografía creativa México",
     "Fotógrafo de moda Querétaro",
     "Fotografía experimental",
@@ -92,6 +126,21 @@ export const metadata: Metadata = {
     description: descriptionEs,
   },
   alternates: { canonical: "/" },
+  formatDetection: { telephone: false },
+  other: {
+    "geo.region": "MX-QUE",
+    "geo.placename": "Querétaro",
+    "geo.position": "20.5888;-100.3899",
+    ICBM: "20.5888, -100.3899",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#060606",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 // Applies the visitor's saved language before first paint (no flash).
@@ -108,7 +157,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: langInit }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
         <SmoothScroll />
         <RevealProvider />
@@ -116,6 +165,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main>{children}</main>
         <Footer />
+        <BookCta />
       </body>
     </html>
   );

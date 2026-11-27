@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
-import { site } from "@/data/site";
+import Link from "next/link";
+import { site, waLink } from "@/data/site";
 import { T } from "@/i18n/T";
 
 export const metadata: Metadata = {
   title: "Contacto",
   description:
-    "Ponte en contacto con LUMENDE para editoriales, colaboraciones, encargos y proyectos creativos. Con base en Querétaro, México.",
+    "Agenda tu sesión de fotos en Querétaro con LUMENDE: WhatsApp 667 506 3117, correo o formulario. Editoriales, retratos creativos, light painting y encargos.",
   alternates: { canonical: "/contact" },
 };
 
@@ -36,8 +37,16 @@ export default function ContactPage() {
           </ul>
           <div className="flex flex-col gap-6">
             <a
+              href={waLink("Hola LUMENDE, quiero agendar una sesión.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label inline-flex min-h-12 items-center self-start border border-ink bg-ink px-8 !text-ground transition-opacity hover:opacity-85"
+            >
+              <T es="Escríbeme por WhatsApp →" en="Message me on WhatsApp →" />
+            </a>
+            <a
               href={`mailto:${site.email}`}
-              className="font-serif text-[clamp(1.5rem,4vw,2.75rem)] text-ink transition-opacity hover:opacity-60"
+              className="break-all font-serif text-[clamp(1.35rem,4vw,2.75rem)] text-ink transition-opacity hover:opacity-60"
             >
               {site.email}
             </a>
@@ -50,16 +59,22 @@ export default function ContactPage() {
             <a
               href={site.instagram.url}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="font-serif text-[clamp(1.25rem,3vw,2rem)] text-ink-dim transition-colors hover:text-ink"
             >
               {site.instagram.handle}
             </a>
             <p className="label mt-2">{site.location}</p>
+            <Link
+              href="/commissions#tarifas"
+              className="label transition-colors hover:text-ink"
+            >
+              <T es="Ver tarifas — desde $4,000 MXN →" en="See rates — from $4,000 MXN →" />
+            </Link>
             <a
               href={site.googleReview}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="label transition-colors hover:text-ink"
             >
               <T es="Deja una reseña en Google ↗" en="Leave a Google review ↗" />

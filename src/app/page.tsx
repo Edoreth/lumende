@@ -43,6 +43,7 @@ export default function Home() {
         <div className="absolute inset-0 flex flex-col items-center justify-end pb-[16vh]">
           <h1 className="display text-center text-white text-[clamp(3.5rem,17vw,15rem)] tracking-[0.06em] drop-shadow-[0_2px_40px_rgba(0,0,0,0.5)]">
             {site.name}
+            <span className="sr-only"> — Fotógrafo editorial en Querétaro</span>
           </h1>
           <p className="label mt-4 !text-white/90 !tracking-[0.34em]">
             <T es={site.tagline.es} en={site.tagline.en} />
@@ -81,6 +82,12 @@ export default function Home() {
             className="label border-b border-line pb-1 transition-colors hover:!text-ink hover:border-ink"
           >
             <T es="Cotizar una sesión →" en="Get a quote →" />
+          </Link>
+          <Link
+            href="/commissions#tarifas"
+            className="label border-b border-line pb-1 transition-colors hover:!text-ink hover:border-ink"
+          >
+            <T es="Tarifas desde $4,000 →" en="Rates from $4,000 →" />
           </Link>
         </div>
       </section>

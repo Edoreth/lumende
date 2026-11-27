@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { site, waLink } from "@/data/site";
 import { landings } from "@/data/landings";
 import { T } from "@/i18n/T";
 
@@ -36,16 +36,27 @@ export default function Footer() {
         <div className="flex flex-col gap-2 md:items-end">
           <span className="label">{site.location}</span>
           <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label transition-colors hover:text-ink"
+          >
+            WhatsApp
+          </a>
+          <Link href="/commissions#tarifas" className="label transition-colors hover:text-ink">
+            <T es="Tarifas" en="Rates" />
+          </Link>
+          <a
             href={site.instagram.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="label transition-colors hover:text-ink"
           >
             Instagram
           </a>
           <a
             href={`mailto:${site.email}`}
-            className="label transition-colors hover:text-ink"
+            className="label break-all transition-colors hover:text-ink"
           >
             {site.email}
           </a>
@@ -58,7 +69,7 @@ export default function Footer() {
           <a
             href={site.googleProfile}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="label transition-colors hover:text-ink"
           >
             Google
