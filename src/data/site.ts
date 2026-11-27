@@ -78,7 +78,7 @@ export const packages: Package[] = [
     includes: [
       { es: "2 vestuarios", en: "2 outfits" },
       { es: "3 horas de sesión", en: "3-hour session" },
-      { es: "20 fotografías editadas", en: "20 edited photographs" },
+      { es: "40 fotografías editadas", en: "40 edited photographs" },
     ],
     when: { es: "Sábado y domingo", en: "Saturday & Sunday" },
   },
@@ -89,7 +89,7 @@ export const packages: Package[] = [
     includes: [
       { es: "3 vestuarios", en: "3 outfits" },
       { es: "Día completo", en: "Full day" },
-      { es: "35 fotografías editadas", en: "35 edited photographs" },
+      { es: "Más de 40 fotografías editadas", en: "40+ edited photographs" },
       { es: "Dirección de concepto", en: "Concept direction" },
     ],
     when: { es: "Sábado y domingo, ambos bloques", en: "Saturday & Sunday, both blocks" },
